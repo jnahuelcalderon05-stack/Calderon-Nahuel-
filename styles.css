@@ -4,68 +4,104 @@
   padding: 0;
 }
 
-:root {
-  --espacio: 1rem;
-  --color-1: #e63946;
-  --color-2: #f4a261;
-  --color-3: #2a9d8f;
-  --color-4: #264653;
-}
-
 body {
   font-family: Arial, sans-serif;
-  background-color: #f1f1f1;
-  padding: var(--espacio);
+  background-color: #f4f4f4;
+  color: #1a1a1a;
+  line-height: 1.5;
 }
 
 .encabezado {
-  margin-bottom: var(--espacio);
+  background-color: #1a1a1a;
+  color: white;
+  padding: 1rem;
   text-align: center;
+}
+
+.encabezado h1 {
+  margin-bottom: 1rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem;
+  border: 2px solid white;
+  border-radius: 6px;
+}
+
+.menu a:hover {
+  background-color: white;
+  color: #1a1a1a;
+}
+
+a:focus-visible {
+  outline: 3px solid #ffd600;
+  outline-offset: 3px;
 }
 
 .contenedor {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.bloque {
+.tarjeta {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
   gap: 0.5rem;
-  min-height: 160px;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 12px;
   color: white;
+  text-align: center;
 }
 
-.bloque--1 { background-color: var(--color-1); }
-.bloque--2 { background-color: var(--color-2); color: #1d1d1d; }
-.bloque--3 { background-color: var(--color-3); }
-.bloque--4 { background-color: var(--color-4); }
+.tarjeta img {
+  width: 100px;
+  height: 100px;
+}
+
+.tarjeta--1 { background-color: #1b5e20; }
+.tarjeta--2 { background-color: #8b2500; }
+.tarjeta--3 { background-color: #4a148c; }
+.tarjeta--4 { background-color: #0d47a1; }
+
+.pie {
+  text-align: center;
+  padding: 1rem;
+  color: #333333;
+}
 
 @media (min-width: 768px) {
   .contenedor {
     flex-direction: row;
-    flex-wrap: wrap;
   }
 
-  .bloque {
-    flex: 0 0 calc((100% - var(--espacio)) / 2);
-    min-height: 200px;
+  .tarjeta {
+    flex: 0 0 calc((100% - 1rem) / 2);
   }
 }
 
 @media (min-width: 1024px) {
-  .contenedor {
-    flex-wrap: nowrap;
+  .menu {
+    flex-direction: row;
+    justify-content: space-between;
   }
 
-  .bloque {
-    flex: 1 1 0;
-    min-height: 260px;
+  .tarjeta {
+    flex: 0 0 calc((100% - 3rem) / 4);
   }
 }
